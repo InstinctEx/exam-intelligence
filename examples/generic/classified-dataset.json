@@ -1,0 +1,5 @@
+{
+  "exams": [{"exam_id":"algorithms-2026","course":"Algorithms","date":"2026","sitting":"regular","max_score":10}],
+  "patterns": [{"id":"graphs.shortest_path.dijkstra","topic":"graphs","name":"Shortest path with non-negative weights","recognition":"weighted graph with non-negative edges","preferred_methods":["dijkstra"],"prerequisites":["priority_queue"]}],
+  "questions": [{"question_id":"algorithms-2026-1","exam_id":"algorithms-2026","question_number":"1","raw_text":"Find shortest paths from A in the supplied non-negative weighted graph.","topic":"graphs","pattern":"graphs.shortest_path.dijkstra","method":"dijkstra","difficulty":"medium","marks":3,"confidence":0.95,"classification_source":"agent","source":{"file":"synthetic-algorithms.txt","page":1}}]
+}

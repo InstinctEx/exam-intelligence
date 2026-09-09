@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "exam-intelligence"
+version = "0.1.0"
+description = "Local, agent-portable historical exam analysis and study planning"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { file = "LICENSE" }
+authors = [{ name = "InstinctEx" }]
+keywords = [
+  "education",
+  "exam-analysis",
+  "study-planning",
+  "agent-skill",
+  "cli",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Education",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Education",
+]
+dependencies = [
+  "pydantic>=2.8,<3",
+]
+
+[project.urls]
+Homepage = "https://github.com/InstinctEx/exam-intelligence"
+Repository = "https://github.com/InstinctEx/exam-intelligence"
+Issues = "https://github.com/InstinctEx/exam-intelligence/issues"
+Changelog = "https://github.com/InstinctEx/exam-intelligence/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+documents = ["pypdf>=5,<7", "python-docx>=1.1,<2"]
+dev = ["pytest>=8,<10", "ruff>=0.8,<1"]
+
+[project.scripts]
+exam-intelligence = "exam_intelligence.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/exam_intelligence"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
